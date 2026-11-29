@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt">
+	<head>
+		<meta charset="utf-8" />
+		<meta
+			http-equiv="Content-Security-Policy"
+			content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'"
+		/>
+		<title>Administração</title>
+		<link rel="stylesheet" href="app.css" />
+		<link rel="stylesheet" href="admin.css" />
+	</head>
+	<body>
+		<main class="panel" id="actions">
+			<h1>Administração</h1>
+			<p id="where"></p>
+			<div class="list">
+				<button type="button" class="item" data-action="install-update" id="install-update" hidden>
+					<span class="t" id="update-title"></span>
+					<span class="d">A aplicação fecha e abre outra vez.</span>
+				</button>
+				<button type="button" class="item" data-action="reload">
+					<span class="t">Recarregar</span>
+					<span class="d">Abre outra vez a página inicial.</span>
+				</button>
+				<button type="button" class="item" data-action="exit-kiosk" id="exit-kiosk" hidden>
+					<span class="t">Sair do ecrã inteiro</span>
+					<span class="d">Até a aplicação voltar a abrir.</span>
+				</button>
+				<button type="button" class="item" data-action="enter-kiosk" id="enter-kiosk" hidden>
+					<span class="t">Voltar ao ecrã inteiro</span>
+				</button>
+				<button type="button" class="item" data-action="toggle-autostart" id="autostart" hidden>
+					<span class="t">Abrir quando o Windows inicia</span>
+					<span class="d" id="autostart-state"></span>
+				</button>
+				<button type="button" class="item" data-action="logout">
+					<span class="t">Terminar sessão</span>
+					<span class="d">As vendas guardadas sem internet não se perdem.</span>
+				</button>
+				<button type="button" class="item" data-action="reconfigure">
+					<span class="t">Mudar empresa ou função…</span>
+				</button>
+				<button type="button" class="item danger" data-action="quit">
+					<span class="t">Fechar a aplicação</span>
+				</button>
+			</div>
+			<button class="btn btn-ghost btn-block" id="done" type="button">Fechar</button>
+		</main>
+
+		<footer id="footer"></footer>
+		<script src="admin.js"></script>
+	</body>
+</html>

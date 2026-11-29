@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt">
+	<head>
+		<meta charset="utf-8" />
+		<meta
+			http-equiv="Content-Security-Policy"
+			content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'"
+		/>
+		<title>MozEconomia Cloud · Configuração</title>
+		<link rel="stylesheet" href="app.css" />
+		<link rel="stylesheet" href="setup.css" />
+	</head>
+	<body>
+		<div class="wizard">
+			<aside class="rail">
+				<img class="rail-logo" src="logo.svg" alt="MozEconomia" />
+				<div class="rail-product" id="rail-product">Cloud · Instalação</div>
+				<ol class="steps">
+					<li data-step="1">
+						<span class="n"><span class="num">1</span></span>
+						<div><div class="t">Endereço</div><div class="s" id="sum-1"></div></div>
+					</li>
+					<li data-step="2">
+						<span class="n"><span class="num">2</span></span>
+						<div><div class="t">Computador</div><div class="s" id="sum-2"></div></div>
+					</li>
+				</ol>
+				<div class="rail-foot" id="footer"></div>
+			</aside>
+
+			<form class="pane" id="form" novalidate autocomplete="off">
+				<!-- Step 1 · Empresa -->
+				<section class="step" data-step="1">
+					<h1>Endereço da empresa</h1>
+					<div class="content">
+						<div class="addr" id="addr">
+							<input id="address" spellcheck="false" placeholder="empresa" aria-label="Endereço da empresa" />
+							<span class="sfx" id="suffix"></span>
+						</div>
+						<p class="dev-hint" id="dev-hint" hidden>
+							Desenvolvimento: <code>erp.local:8000</code>
+						</p>
+						<div class="found" id="found" hidden>
+							<span class="found-icon" aria-hidden="true">
+								<svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 21V8l9-5 9 5v13h-6v-7H9v7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+							</span>
+							<div>
+								<div class="found-name" id="found-host"></div>
+								<div class="found-meta" id="found-meta">Ligação segura</div>
+							</div>
+							<span class="tick" aria-hidden="true">
+								<svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+							</span>
+						</div>
+						<div class="checking" id="checking" hidden><span class="spinner dark"></span>A procurar a empresa…</div>
+						<p class="err" id="err-1"></p>
+					</div>
+				</section>
+
+				<!-- Step 2 · Este computador -->
+				<section class="step" data-step="2" hidden>
+					<h1>Este computador é</h1>
+					<div class="content">
+						<div class="tiles" role="radiogroup" aria-label="Função deste computador">
+							<label class="tile">
+								<input type="radio" name="pcRole" value="caixa" />
+								<span class="mini pos" aria-hidden="true">
+									<span class="bar"></span>
+									<span class="body">
+										<span class="grid"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+										<span class="cart"><b></b><b></b><b></b><em></em></span>
+									</span>
+								</span>
+								<span class="head"><span class="name">Caixa</span><span class="radio"></span></span>
+								<span class="desc">Só o ponto de venda, em ecrã inteiro.</span>
+							</label>
+							<label class="tile">
+								<input type="radio" name="pcRole" value="gestao" />
+								<span class="mini erp" aria-hidden="true">
+									<span class="bar"></span>
+									<span class="body">
+										<span class="side"><b></b><b></b><b></b><b></b></span>
+										<span class="main">
+											<span class="cards"><i></i><i></i><i></i></span>
+											<span class="chart"><s class="h40"></s><s class="h65"></s><s class="h50"></s><s class="h85"></s><s class="h60"></s></span>
+										</span>
+									</span>
+								</span>
+								<span class="head"><span class="name">Gestão</span><span class="radio"></span></span>
+								<span class="desc">Faturação, stock, contabilidade e relatórios.</span>
+							</label>
+						</div>
+						<label class="opt" id="autostart-row" hidden>
+							<input type="checkbox" id="autostart" checked />
+							Abrir o caixa quando o Windows inicia
+						</label>
+						<p class="err" id="err-2"></p>
+					</div>
+				</section>
+
+				<div class="actions">
+					<button type="button" class="btn btn-quiet" id="back" hidden>Voltar</button>
+					<button type="submit" class="btn btn-primary" id="next">Continuar</button>
+				</div>
+			</form>
+		</div>
+		<script src="setup.js"></script>
+	</body>
+</html>

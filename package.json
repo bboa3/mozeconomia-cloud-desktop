@@ -1,0 +1,28 @@
+{
+	"name": "mozeconomia-cloud-desktop",
+	"productName": "MozEconomia Cloud",
+	"version": "0.1.0",
+	"description": "MozEconomia Cloud for Windows: the live site in a native window, with a POS kiosk mode and silent printing.",
+	"private": true,
+	"type": "module",
+	"main": "src/main/main.js",
+	"author": "MozEconomia, SA",
+	"license": "UNLICENSED",
+	"engines": {
+		"node": ">=22.12"
+	},
+	"scripts": {
+		"start": "electron .",
+		"test": "node --test \"test/**/*.test.js\"",
+		"dist": "electron-builder --win --x64 --publish never",
+		"pack": "electron-builder --dir --publish never",
+		"dist:docker": "docker run --rm -v \"$PWD\":/project -v electron-builder-cache:/root/.cache/electron-builder -v electron-cache:/root/.cache/electron -w /project electronuserland/builder:wine bash -c \"npm ci && npm run dist && chown -R $(id -u):$(id -g) dist node_modules\""
+	},
+	"devDependencies": {
+		"electron": "45.5.0",
+		"electron-builder": "26.18.0"
+	},
+	"dependencies": {
+		"electron-updater": "6.8.11"
+	}
+}

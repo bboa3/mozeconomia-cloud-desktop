@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt">
+	<head>
+		<meta charset="utf-8" />
+		<meta
+			http-equiv="Content-Security-Policy"
+			content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'"
+		/>
+		<title>Sem ligação</title>
+		<link rel="stylesheet" href="app.css" />
+		<link rel="stylesheet" href="offline.css" />
+	</head>
+	<body>
+		<main class="offline">
+			<svg class="icon" viewBox="0 0 64 64" aria-hidden="true">
+				<path d="M8 24a34 34 0 0 1 48 0" />
+				<path d="M16 32a23 23 0 0 1 32 0" />
+				<path d="M24 40a12 12 0 0 1 16 0" />
+				<circle cx="32" cy="49" r="3" />
+				<path class="slash" d="M12 12l40 40" />
+			</svg>
+			<h1>Sem ligação à internet</h1>
+			<p>O sistema abre sozinho assim que a ligação voltar.</p>
+			<button class="btn btn-primary" id="retry" type="button">Tentar agora</button>
+			<div class="countdown" id="countdown"></div>
+		</main>
+		<script src="offline.js"></script>
+	</body>
+</html>

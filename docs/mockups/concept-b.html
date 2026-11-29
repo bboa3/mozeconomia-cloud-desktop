@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8" />
+<title>Concept B — Cartão sobre a marca</title>
+<link rel="stylesheet" href="mock.css" />
+<style>
+	.stage {
+		flex: 1; position: relative; display: grid; place-items: center; overflow: hidden;
+		background: linear-gradient(160deg, #f4f7f5 0%, #e7efeb 100%);
+	}
+	/* The logo's rising bars, blown up as a quiet backdrop. */
+	.stage .bars { position: absolute; right: -30px; bottom: -40px; display: flex; gap: 26px; align-items: flex-end; opacity: 0.07; }
+	.stage .bars i { width: 70px; border-radius: 35px; background: var(--green); }
+	.card { position: relative; width: 500px; background: #fff; border-radius: 14px; padding: 26px 32px 24px; box-shadow: 0 1px 2px rgba(15,23,42,0.06), 0 12px 32px rgba(15,23,42,0.08); }
+	.top { display: flex; align-items: center; justify-content: space-between; }
+	.top img { height: 18px; }
+	.prog { display: flex; gap: 6px; }
+	.prog i { width: 28px; height: 4px; border-radius: 2px; background: #e2e8f0; }
+	.prog i.on { background: var(--green); }
+	h1 { font-size: 22px; font-weight: 650; letter-spacing: -0.015em; margin: 24px 0 6px; }
+	.lead { font-size: 14px; color: var(--muted); margin: 0 0 20px; line-height: 1.5; }
+	.actions { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; }
+
+	.url { border: 1.5px solid var(--green); border-radius: 10px; padding: 12px 14px; box-shadow: 0 0 0 4px rgba(2,102,77,0.12); }
+	.url .line { font-size: 17px; display: flex; align-items: baseline; }
+	.url .line b { font-weight: 600; color: var(--ink); }
+	.url .line span { color: var(--faint); }
+	.url .state { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 13px; display: flex; gap: 8px; align-items: center; }
+	.url .state .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgba(2,102,77,0.18); }
+
+	.rows { display: flex; flex-direction: column; gap: 10px; }
+	.row { display: flex; gap: 14px; align-items: center; border: 1.5px solid #dbe1e8; border-radius: 12px; padding: 10px 14px 10px 10px; }
+	.row.sel { border-color: var(--green); background: #f7fbf9; box-shadow: 0 0 0 4px rgba(2,102,77,0.10); }
+	.row .mini { width: 120px; height: 72px; flex: none; }
+	.row .name { font-size: 16px; font-weight: 650; }
+	.row .desc { font-size: 12.5px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+	.row .radio { margin-left: auto; flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #cbd5e1; }
+	.row.sel .radio { border: 6px solid var(--green); }
+	.opt { margin-top: 14px; display: flex; gap: 10px; align-items: center; font-size: 13px; }
+	.box { width: 18px; height: 18px; border-radius: 4px; background: var(--green); color: #fff; display: grid; place-items: center; font-size: 12px; }
+
+	.pinwrap { display: flex; gap: 26px; align-items: center; }
+	.pinl { flex: 1; }
+	.pinl .lbl { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
+	.pinl .dots { display: flex; gap: 10px; margin-bottom: 18px; }
+	.pinl .dots i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #cbd5e1; }
+	.pinl .dots i.f { background: var(--ink); border-color: var(--ink); }
+	.pinl .hint { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+	.pad { display: grid; grid-template-columns: repeat(3, 52px); gap: 8px; }
+	.pad i { height: 44px; border-radius: 9px; background: #f1f5f9; display: grid; place-items: center; font-style: normal; font-size: 17px; font-weight: 600; }
+	.pad i.k { background: transparent; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="board">
+	<div>
+		<p class="cap">B1 · Empresa (endereço confirmado)</p>
+		<div class="win">
+			<div class="titlebar"><span>MozEconomia Cloud</span><span>—</span><span>✕</span></div>
+			<div class="stage">
+				<div class="bars"><i style="height:160px"></i><i style="height:260px"></i><i style="height:360px"></i></div>
+				<div class="card">
+					<div class="top"><img src="logo.svg" alt="" /><div class="prog"><i class="on"></i><i></i><i></i></div></div>
+					<h1>Ligar a uma empresa</h1>
+					<p class="lead">O endereço que a empresa usa no MozEconomia Cloud.</p>
+					<div class="url">
+						<div class="line"><b>lojaexemplo</b><span>.erp.mozeconomia.co.mz</span></div>
+						<div class="state"><span class="dot"></span><span><b>Loja Exemplo, Lda</b> · ligação segura</span></div>
+					</div>
+					<div class="actions"><span></span><span class="btn btn-primary">Continuar</span></div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div>
+		<p class="cap">B2 · Este computador</p>
+		<div class="win">
+			<div class="titlebar"><span>MozEconomia Cloud</span><span>—</span><span>✕</span></div>
+			<div class="stage">
+				<div class="bars"><i style="height:160px"></i><i style="height:260px"></i><i style="height:360px"></i></div>
+				<div class="card">
+					<div class="top"><img src="logo.svg" alt="" /><div class="prog"><i class="on"></i><i class="on"></i><i></i></div></div>
+					<h1>Este computador é…</h1>
+					<p class="lead">Loja Exemplo, Lda</p>
+					<div class="rows">
+						<div class="row sel">
+							<div class="mini pos"><div class="bar"></div><div class="body"><div class="grid"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cart"><b></b><b></b><b></b><em></em></div></div></div>
+							<div><div class="name">Caixa</div><div class="desc">Só o ponto de venda, em ecrã inteiro.</div></div>
+							<span class="radio"></span>
+						</div>
+						<div class="row">
+							<div class="mini erp"><div class="bar"></div><div class="body"><div class="side"><b></b><b></b><b></b></div><div class="main"><div class="cards"><i></i><i></i></div><div class="chart"><s style="height:40%"></s><s style="height:70%"></s><s style="height:55%"></s><s style="height:90%"></s></div></div></div></div>
+							<div><div class="name">Gestão</div><div class="desc">Faturação, stock, contabilidade e relatórios.</div></div>
+							<span class="radio"></span>
+						</div>
+					</div>
+					<div class="opt"><span class="box">✓</span>Abrir o caixa quando o Windows inicia</div>
+					<div class="actions"><span class="btn btn-quiet">Voltar</span><span class="btn btn-primary">Continuar</span></div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div>
+		<p class="cap">B3 · PIN de administrador</p>
+		<div class="win">
+			<div class="titlebar"><span>MozEconomia Cloud</span><span>—</span><span>✕</span></div>
+			<div class="stage">
+				<div class="bars"><i style="height:160px"></i><i style="height:260px"></i><i style="height:360px"></i></div>
+				<div class="card">
+					<div class="top"><img src="logo.svg" alt="" /><div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+					<h1>PIN de administrador</h1>
+					<p class="lead">Pedido para mudar estas definições ou sair do ecrã do caixa.</p>
+					<div class="pinwrap">
+						<div class="pinl">
+							<div class="lbl">Novo PIN</div>
+							<div class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></div>
+							<div class="lbl">Repetir</div>
+							<div class="dots"><i class="f"></i><i class="f"></i><i></i><i></i></div>
+							<div class="hint">4 a 8 algarismos. Não é a palavra-passe do operador.</div>
+						</div>
+						<div class="pad"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i class="k">Limpar</i><i>0</i><i class="k">⌫</i></div>
+					</div>
+					<div class="actions"><span class="btn btn-quiet">Voltar</span><span class="btn btn-primary">Concluir</span></div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+</body>
+</html>

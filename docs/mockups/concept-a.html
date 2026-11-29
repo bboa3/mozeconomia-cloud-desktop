@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8" />
+<title>Concept A — Assistente</title>
+<link rel="stylesheet" href="mock.css" />
+<style>
+	.a { flex: 1; display: flex; min-height: 0; }
+	.rail {
+		width: 270px; flex: none; color: #fff; padding: 30px 28px 22px; display: flex; flex-direction: column;
+		background: radial-gradient(120% 80% at 0% 0%, #0a7a5d 0%, var(--green) 45%, var(--green-dark) 100%);
+	}
+	.rail .logo { height: 22px; filter: brightness(0) invert(1); align-self: flex-start; }
+	.rail .product { margin-top: 6px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.75; }
+	.steps { list-style: none; padding: 0; margin: 44px 0 0; display: flex; flex-direction: column; gap: 4px; }
+	.steps li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; position: relative; }
+	.steps li:not(:last-child)::after { content: ""; position: absolute; left: 13px; top: 40px; bottom: -6px; width: 2px; background: rgba(255,255,255,0.18); }
+	.steps .n { width: 28px; height: 28px; flex: none; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; border: 2px solid rgba(255,255,255,0.35); color: rgba(255,255,255,0.8); }
+	.steps .done .n { background: #fff; color: var(--green); border-color: #fff; }
+	.steps .now .n { border-color: #fff; color: #fff; box-shadow: 0 0 0 4px rgba(255,255,255,0.15); }
+	.steps .t { font-size: 14px; font-weight: 600; line-height: 1.2; padding-top: 4px; }
+	.steps .s { font-size: 12px; opacity: 0.7; margin-top: 3px; }
+	.steps li:not(.done):not(.now) { opacity: 0.6; }
+	.rail .foot { margin-top: auto; font-size: 11px; opacity: 0.6; }
+
+	.pane { flex: 1; display: flex; flex-direction: column; padding: 40px 48px 26px; }
+	.kicker { font-size: 12px; font-weight: 600; color: var(--green); letter-spacing: 0.06em; text-transform: uppercase; }
+	h1 { font-size: 26px; font-weight: 650; letter-spacing: -0.02em; margin: 8px 0 6px; }
+	.lead { font-size: 14.5px; color: var(--muted); margin: 0; line-height: 1.5; max-width: 470px; }
+	.content { margin-top: 30px; }
+	.actions { margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: 18px; border-top: 1px solid var(--line); }
+
+	.addr { display: flex; height: 52px; border: 1.5px solid var(--green); border-radius: 9px; overflow: hidden; box-shadow: 0 0 0 4px rgba(2,102,77,0.12); }
+	.addr input { flex: 1; border: 0; outline: 0; font: 500 18px "Segoe UI", Ubuntu, sans-serif; padding: 0 16px; color: var(--ink); }
+	.addr .sfx { display: flex; align-items: center; padding: 0 16px; background: #f8fafc; color: var(--muted); font-size: 14px; border-left: 1px solid var(--line); }
+	.found { margin-top: 16px; display: flex; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 9px; background: var(--green-tint); }
+	.found .badge { width: 40px; height: 40px; border-radius: 9px; background: #fff; display: grid; place-items: center; font-weight: 700; color: var(--green); border: 1px solid #cfe5dd; }
+	.found .name { font-weight: 650; font-size: 15px; }
+	.found .meta { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+	.found .tick { margin-left: auto; width: 24px; height: 24px; border-radius: 50%; background: var(--green); color: #fff; display: grid; place-items: center; font-size: 14px; }
+
+	.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+	.tile { border: 1.5px solid #dbe1e8; border-radius: 12px; padding: 14px 14px 16px; background: #fff; }
+	.tile.sel { border-color: var(--green); box-shadow: 0 0 0 4px rgba(2,102,77,0.12); }
+	.tile .mini { height: 118px; }
+	.tile .head { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+	.tile .name { font-size: 17px; font-weight: 650; }
+	.tile .radio { margin-left: auto; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #cbd5e1; }
+	.tile.sel .radio { border: 6px solid var(--green); }
+	.tile .desc { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+	.opt { margin-top: 18px; display: flex; align-items: center; gap: 10px; font-size: 13.5px; }
+	.box { width: 18px; height: 18px; border-radius: 4px; background: var(--green); color: #fff; display: grid; place-items: center; font-size: 12px; }
+
+	.pinrow { display: flex; gap: 40px; }
+	.pinf .lbl { font-size: 13px; font-weight: 600; margin-bottom: 10px; }
+	.dots { display: flex; gap: 10px; }
+	.dots i { width: 42px; height: 50px; border-radius: 8px; border: 1.5px solid #cbd5e1; display: grid; place-items: center; }
+	.dots i.f::after { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); }
+	.dots i.cur { border-color: var(--green); box-shadow: 0 0 0 4px rgba(2,102,77,0.12); }
+	.note { margin-top: 26px; display: flex; gap: 12px; padding: 14px 16px; border-radius: 9px; background: #f8fafc; border: 1px solid var(--line); font-size: 13px; color: var(--muted); line-height: 1.5; max-width: 520px; }
+	.note b { color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="board">
+	<!-- 1 · Empresa -->
+	<div>
+		<p class="cap">A1 · Empresa (endereço confirmado)</p>
+		<div class="win">
+			<div class="titlebar"><span>MozEconomia Cloud</span><span>—</span><span>✕</span></div>
+			<div class="a">
+				<aside class="rail">
+					<img class="logo" src="logo.svg" alt="" />
+					<div class="product">Cloud · Instalação</div>
+					<ol class="steps">
+						<li class="now"><span class="n">1</span><div><div class="t">Empresa</div><div class="s">Endereço no MozEconomia Cloud</div></div></li>
+						<li><span class="n">2</span><div><div class="t">Este computador</div><div class="s">Caixa ou Gestão</div></div></li>
+						<li><span class="n">3</span><div><div class="t">PIN de administrador</div><div class="s">Protege estas definições</div></div></li>
+					</ol>
+					<div class="foot">Versão 0.1.0</div>
+				</aside>
+				<section class="pane">
+					<div class="kicker">Passo 1 de 3</div>
+					<h1>Qual é a empresa?</h1>
+					<p class="lead">Escreva o endereço que a empresa usa para entrar no MozEconomia Cloud.</p>
+					<div class="content">
+						<div class="addr"><input value="lojaexemplo" /><span class="sfx">.erp.mozeconomia.co.mz</span></div>
+						<div class="found">
+							<div class="badge">LE</div>
+							<div><div class="name">Loja Exemplo, Lda</div><div class="meta">lojaexemplo.erp.mozeconomia.co.mz · ligação segura</div></div>
+							<div class="tick">✓</div>
+						</div>
+					</div>
+					<div class="actions"><span></span><span class="btn btn-primary">Continuar</span></div>
+				</section>
+			</div>
+		</div>
+	</div>
+
+	<!-- 2 · Este computador -->
+	<div>
+		<p class="cap">A2 · Este computador</p>
+		<div class="win">
+			<div class="titlebar"><span>MozEconomia Cloud</span><span>—</span><span>✕</span></div>
+			<div class="a">
+				<aside class="rail">
+					<img class="logo" src="logo.svg" alt="" />
+					<div class="product">Cloud · Instalação</div>
+					<ol class="steps">
+						<li class="done"><span class="n">✓</span><div><div class="t">Empresa</div><div class="s">Loja Exemplo, Lda</div></div></li>
+						<li class="now"><span class="n">2</span><div><div class="t">Este computador</div><div class="s">Caixa ou Gestão</div></div></li>
+						<li><span class="n">3</span><div><div class="t">PIN de administrador</div><div class="s">Protege estas definições</div></div></li>
+					</ol>
+					<div class="foot">Versão 0.1.0</div>
+				</aside>
+				<section class="pane">
+					<div class="kicker">Passo 2 de 3</div>
+					<h1>Para que serve este computador?</h1>
+					<p class="lead">Pode mudar mais tarde, com o PIN de administrador.</p>
+					<div class="content">
+						<div class="tiles">
+							<div class="tile sel">
+								<div class="mini pos"><div class="bar"></div><div class="body"><div class="grid"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cart"><b></b><b></b><b></b><em></em></div></div></div>
+								<div class="head"><span class="name">Caixa</span><span class="radio"></span></div>
+								<div class="desc">Abre directamente no ponto de venda, em ecrã inteiro. O operador não sai do POS.</div>
+							</div>
+							<div class="tile">
+								<div class="mini erp"><div class="bar"></div><div class="body"><div class="side"><b></b><b></b><b></b><b></b></div><div class="main"><div class="cards"><i></i><i></i><i></i></div><div class="chart"><s style="height:40%"></s><s style="height:65%"></s><s style="height:50%"></s><s style="height:85%"></s><s style="height:60%"></s></div></div></div></div>
+								<div class="head"><span class="name">Gestão</span><span class="radio"></span></div>
+								<div class="desc">O sistema completo numa janela normal: faturação, stock, contabilidade e relatórios.</div>
+							</div>
+						</div>
+						<div class="opt"><span class="box">✓</span>Abrir o caixa quando o Windows inicia</div>
+					</div>
+					<div class="actions"><span class="btn btn-quiet">Voltar</span><span class="btn btn-primary">Continuar</span></div>
+				</section>
+			</div>
+		</div>
+	</div>
+
+	<!-- 3 · PIN -->
+	<div>
+		<p class="cap">A3 · PIN de administrador</p>
+		<div class="win">
+			<div class="titlebar"><span>MozEconomia Cloud</span><span>—</span><span>✕</span></div>
+			<div class="a">
+				<aside class="rail">
+					<img class="logo" src="logo.svg" alt="" />
+					<div class="product">Cloud · Instalação</div>
+					<ol class="steps">
+						<li class="done"><span class="n">✓</span><div><div class="t">Empresa</div><div class="s">Loja Exemplo, Lda</div></div></li>
+						<li class="done"><span class="n">✓</span><div><div class="t">Este computador</div><div class="s">Caixa</div></div></li>
+						<li class="now"><span class="n">3</span><div><div class="t">PIN de administrador</div><div class="s">Protege estas definições</div></div></li>
+					</ol>
+					<div class="foot">Versão 0.1.0</div>
+				</aside>
+				<section class="pane">
+					<div class="kicker">Passo 3 de 3</div>
+					<h1>Crie o PIN de administrador</h1>
+					<p class="lead">É pedido para mudar a empresa ou o tipo de computador, ou para sair do ecrã do caixa.</p>
+					<div class="content">
+						<div class="pinrow">
+							<div class="pinf"><div class="lbl">PIN (4 a 8 algarismos)</div><div class="dots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></div></div>
+							<div class="pinf"><div class="lbl">Repetir o PIN</div><div class="dots"><i class="f"></i><i class="f"></i><i class="cur"></i><i></i></div></div>
+						</div>
+						<div class="note"><span>🔒</span><span><b>Não é a palavra-passe do operador.</b> Os operadores entram com o seu próprio utilizador. Guarde este PIN com o gerente.</span></div>
+					</div>
+					<div class="actions"><span class="btn btn-quiet">Voltar</span><span class="btn btn-primary">Concluir e abrir o caixa</span></div>
+				</section>
+			</div>
+		</div>
+	</div>
+</div>
+</body>
+</html>

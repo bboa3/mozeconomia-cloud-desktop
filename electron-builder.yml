@@ -1,0 +1,58 @@
+# Windows installer and update feed. Build: `npm run dist` (CI: .github/workflows/build.yml).
+appId: mz.co.mozeconomia.cloud
+productName: MozEconomia Cloud
+copyright: Copyright © 2026 MozEconomia, SA
+
+directories:
+  output: dist
+  buildResources: build
+
+files:
+  - src/**/*
+  - package.json
+
+asar: true
+# Chromium's own texts are Portuguese (app.commandLine "lang" pt-PT); en-US stays as the fallback.
+electronLanguages:
+  - pt-PT
+  - pt-BR
+  - en-US
+
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: build/icons/icon.ico
+  artifactName: MozEconomia-Cloud-Setup-${version}.${ext}
+  # Unsigned for the pilot. With a certificate (Phase 6) set publisherName: updates then verify the signature.
+
+nsis:
+  # One click, per user: no pages, no admin rights, and updates never ask for UAC.
+  oneClick: true
+  perMachine: false
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: MozEconomia Cloud
+  uninstallDisplayName: MozEconomia Cloud
+  installerIcon: build/icons/icon.ico
+  uninstallerIcon: build/icons/icon.ico
+  installerLanguages: [pt_PT]
+  language: "2070"
+  multiLanguageInstaller: false
+  # Keep %APPDATA%\MozEconomia Cloud: it holds the POS offline outbox (sales not yet sent).
+  deleteAppDataOnUninstall: false
+  runAfterFinish: true
+  include: build/installer.nsh
+
+publish:
+  provider: generic
+  url: https://mozeconomia.co.mz/desktop/
+  channel: latest
+
+electronFuses:
+  runAsNode: false
+  enableCookieEncryption: true
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
